@@ -66,5 +66,7 @@ Use host `127.0.0.1`, the port from `POSTGRES_PORT`, and the database, user and 
 ├── compose.yaml    # PostgreSQL service definition
 ├── .env.example    # Template for local environment variables
 ├── .env            # Local values (not versioned)
-└── README.md
+├── README.md
+├── db/
+│   └── 01-schema.sql   # Tables and constraints, run on first container start
 ```

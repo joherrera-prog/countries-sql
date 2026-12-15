@@ -10,6 +10,7 @@ services:
       - "127.0.0.1:${POSTGRES_PORT}:5432"
     volumes:
       - countries_data:/var/lib/postgresql/data
+      - ./db:/docker-entrypoint-initdb.d:ro
 
 volumes:
   countries_data:
