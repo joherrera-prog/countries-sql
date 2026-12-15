@@ -1,0 +1,6 @@
+# Local secrets and configuration
+.env
+
+# macOS and IDE files
+.DS_Store
+.idea/
