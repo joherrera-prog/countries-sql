@@ -69,4 +69,7 @@ Use host `127.0.0.1`, the port from `POSTGRES_PORT`, and the database, user and 
 ├── README.md
 ├── db/
 │   └── 01-schema.sql   # Tables and constraints, run on first container start
+├── db/
+│   ├── 01-schema.sql   # Tables and constraints, run on first container start
+│   └── 02-data.sql     # Sample data with edge cases, run after the schema
 ```
