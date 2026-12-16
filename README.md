@@ -66,5 +66,29 @@ Use host `127.0.0.1`, the port from `POSTGRES_PORT`, and the database, user and 
 ├── compose.yaml    # PostgreSQL service definition
 ├── .env.example    # Template for local environment variables
 ├── .env            # Local values (not versioned)
-└── README.md
+├── README.md
+├── db/
+│   └── 01-schema.sql   # Tables and constraints, run on first container start
+├── db/
+│   ├── 01-schema.sql   # Tables and constraints, run on first container start
+│   └── 02-data.sql     # Sample data with edge cases, run after the schema
+```
+
+
+
+## Running the queries
+
+The queries live in `queries/` and are **not** executed on startup.
+Run them from any SQL client connected to the database (for example, the IntelliJ Query Console),
+or from the terminal:
+
+```bash
+docker compose exec -T db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"' < queries/countries.sql
+```
+
+To reset the database to the initial schema and sample data:
+
+```bash
+docker compose down -v
+docker compose up -d
 ```
